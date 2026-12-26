@@ -1,0 +1,293 @@
+.medical {
+  color: var(--ink);
+}
+.medical p,
+.medical li {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #435775;
+}
+.medical small,
+.guideHero a:not(.action) {
+  font-weight: 700;
+  color: var(--blue);
+}
+.medical small {
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.medical h2 {
+  font-size: clamp(26px, 3vw, 39px);
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  margin: 14px 0 22px;
+}
+.medical h3 {
+  font-size: 20px;
+  font-weight: 750;
+  margin: 32px 0 16px;
+}
+.guideHero {
+  background: linear-gradient(110deg, #f4faff, #d8edff);
+  position: relative;
+  overflow: hidden;
+}
+.guideHero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.guideHero .bound,
+.guideOverview {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 6%;
+  align-items: center;
+  position: relative;
+  padding: 64px 0;
+}
+.guideHero h1 {
+  font-size: clamp(48px, 5.7vw, 84px);
+  font-weight: 850;
+  line-height: 1.03;
+  letter-spacing: -0.06em;
+  margin: 28px 0 20px;
+}
+.guideHero strong {
+  display: block;
+  color: var(--blue);
+}
+.guideHero p {
+  max-width: 510px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.guideActions,
+.guideTools,
+.guideTools label,
+.guidePhoto span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.guideActions {
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.guideActions select,
+.guideTools label {
+  border: 1px solid #b6cbe4;
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  padding: 14px;
+  font-weight: 600;
+}
+.guidePhoto {
+  position: relative;
+  transform: perspective(1150px) rotateY(-6deg);
+  transition: transform 0.5s;
+}
+.guidePhoto img {
+  width: 100%;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+  border: 6px solid white;
+  border-radius: 32px;
+  box-shadow:
+    10px 10px #ffc729,
+    0 22px 50px #163a7526;
+}
+.guidePhoto span {
+  position: absolute;
+  left: -5%;
+  bottom: 9%;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: white;
+  font-size: 19px;
+  font-weight: 750;
+  box-shadow: 0 10px 28px #081e4633;
+}
+.guidePhoto svg {
+  width: 40px;
+  border-radius: 4px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .guidePhoto:hover {
+    transform: perspective(1150px) rotateY(0) translateY(-5px);
+  }
+}
+.guideNotice {
+  margin-top: 34px;
+  padding: 16px 22px;
+  background: #fff8e4;
+  border-left: 4px solid #f1b617;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.guideOverview {
+  align-items: start;
+}
+.guideFacts,
+.guideNotes {
+  background: #f2f7ff;
+  border: 1px solid #dde9fb;
+  border-radius: 22px;
+  padding: clamp(18px, 3vw, 36px);
+}
+.guideFacts h2,
+.guideNotes h2 {
+  font-size: 26px;
+  margin-top: 0;
+}
+.guideFacts dl,
+.guideNotes ul {
+  margin: 0;
+}
+.guideFacts dl div {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid #d7e4f6;
+  font-size: 15px;
+}
+.guideFacts dd {
+  margin: 0;
+}
+.guideTools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.guideTools h2 {
+  margin: 0;
+}
+.guideTools label {
+  max-width: 100%;
+  color: var(--blue);
+}
+.guideTools input {
+  border: none;
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+}
+.guideTable {
+  overflow: auto;
+  border: 1px solid #dce7f6;
+  border-radius: 18px;
+  margin: 20px 0 28px;
+  box-shadow: 0 8px 26px #122b540a;
+}
+.guideTable table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.guideTable :is(th, td) {
+  min-width: 130px;
+  padding: 16px;
+  overflow-wrap: normal;
+  text-align: left;
+}
+.guideTable th:first-child {
+  min-width: 215px;
+}
+.guideTable thead {
+  background: var(--ink);
+  color: white;
+  font-size: 14px;
+}
+.guideTable tbody tr:nth-child(even) {
+  background: #f4f8fe;
+}
+.guideTable tbody tr:hover {
+  background: #e1efff;
+}
+.guideNotes {
+  margin: 34px 0;
+}
+.guideNotes li + li {
+  margin-top: 8px;
+}
+.guideProfile {
+  padding-top: 30px;
+}
+.guideEnd {
+  margin-top: 54px;
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  background: var(--ink);
+  border-radius: 24px;
+  color: white;
+  overflow: hidden;
+}
+.guideEnd img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.guideEnd div {
+  padding: clamp(24px, 4vw, 48px);
+}
+.guideEnd p {
+  color: #e1ecff;
+}
+.guideEnd .action {
+  background: #ffcb35;
+  color: var(--ink);
+  border: none;
+}
+@media (max-width: 850px) {
+  .guideHero .bound,
+  .guideOverview,
+  .guideEnd {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .guideHero .bound,
+  .guideOverview {
+    padding: 36px 0;
+  }
+  .guidePhoto {
+    transform: none;
+    width: 95%;
+    max-width: 520px;
+    margin: auto;
+  }
+  .guidePhoto img {
+    aspect-ratio: 1.5;
+  }
+  .guidePhoto span {
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+  .guideEnd {
+    gap: 0;
+  }
+  .guideEnd img {
+    height: 190px;
+  }
+  .guideActions .action,
+  .guideActions select {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .guideHero h1 {
+    font-size: clamp(40px, 11vw, 64px);
+  }
+  .guideTable :is(th, td) {
+    font-size: 14px;
+    padding: 12px;
+    min-width: 112px;
+  }
+  .guideTable th:first-child {
+    min-width: 150px;
+  }
+  .guideTools label {
+    width: 100%;
+  }
+}

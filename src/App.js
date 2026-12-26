@@ -1,70 +1,44 @@
-// import logo from './logo.svg';
-import "./App.css";
-import About from "./component/about/About";
-import Home from "./component/Home";
-// import Logomain from './component/Logomain';
-import Footer from './component/footer/Footer';
-// import Navbar from './component/Navbar';
-import NavNew from "./component/NavNew";
-// import MainLogo from './component/MainLogo';
-import Hotel from "./pages/hotel/Hotel";
-import List from "./pages/list/List";
+import SocialMenu from "./component/SocialMenu";
+import VisaServices from "./component/VisaServices";
+import { Home, About, NavNew, Footer, StudyPage } from "./component/Portal";
 import Tours from "./Tours";
 import Contact from "./component/contact/Contact";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import React from 'react';
-import Russia from "./component/universities/Russia";
-import Geogria from "./component/universities/Georgia";
-import Serbia from "./component/universities/Serbia";
-import Germany from "./component/universities/Germany";
-import Poland from "./component/universities/Poland";
-import Nepal from "./component/universities/Nepal";
-import Kazakhstan from "./component/universities/Kazakhstan";
-import Moldova from "./component/universities/Moldova";
-import Italy from "./component/universities/Italy";
-import Kyrgyzstan from "./component/universities/Kyrgyzstan";
-import Bangladesh from "./component/universities/Bangladesh";
-import Uzbekistan from "./component/universities/Uzbekistan";
-import Armenia from "./component/universities/Armenia";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import React from "react";
+import MedicalGuide from "./component/universities/MedicalGuide";
+import guides from "./component/universities/guides.json";
 import Gallery from "./component/Gallery";
 
-
-
-
+import "./portal.css";
 function App() {
-
-
   return (
     <Router>
-      {/* <Navbar /> */}
-      {/* <MainLogo/> */}
-      {/* <Logomain/> */}
       <NavNew />
 
       <Routes>
-        <Route exect path="/about" element={<About />} />
-        <Route exect path="/tours" element={<Tours />} />
-        <Route exect path="/hotels" element={<List />} />
-        <Route exect path="/hotelsid" element={<Hotel />} />
-        <Route exect path="/mbbsinrussia" element={<Russia />} />
-        <Route exect path="/mbbsingeorgia" element={<Geogria />} />
-        <Route exect path="/mbbsinserbia" element={<Serbia />} />
-        <Route exect path="/mbbsingermany" element={<Germany />} />
-        <Route exect path="/mbbsinpoland" element={<Poland />} />
-        <Route exect path="/mbbsinnepal" element={<Nepal />} />
-        <Route exect path="/mbbsinkazakhstan" element={<Kazakhstan />} />
-        <Route exect path="/mbbsinmoldova" element={<Moldova />} />
-        <Route exect path="/mbbsinitaly" element={<Italy />} />
-        <Route exect path="/mbbsinkyrgyzstan" element={<Kyrgyzstan />} />
-        <Route exect path="/mbbsinbangladesh" element={<Bangladesh />} />
-        <Route exect path="/mbbsinuzbekistan" element={<Uzbekistan />} />
-        <Route exect path="/mbbsinarmenia" element={<Armenia />} />
-        <Route exect path="/gallery" element={<Gallery />} />
-        {/* <Route exect path="/index" element={<Home />}/> */}
-        <Route exect path="/" element={ <Home/>}/>
-        <Route exect path="/contact" element={<Contact />} />
+        <Route path="/study" element={<StudyPage />} />
+        <Route path="/services" element={<VisaServices />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/tours" element={<Tours />} />
+        <Route path="/mbbs/:id" element={<MedicalGuide />} />
+        {Object.keys(guides).map((id) => (
+          <Route
+            key={id}
+            path={"/mbbsin" + id}
+            element={<Navigate replace to={"/mbbs/" + id} />}
+          />
+        ))}
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
-      <Footer/>        
+      <Footer />
+      <SocialMenu />
     </Router>
   );
 }

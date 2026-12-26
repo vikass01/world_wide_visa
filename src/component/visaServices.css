@@ -1,0 +1,239 @@
+.visaBanner {
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+.visaAirport,
+.visaPicture div {
+  background-image: url("./visa-travel.png");
+  background-repeat: no-repeat;
+}
+.visaAirport {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 2.28;
+  background-size: 100% auto;
+}
+.visaBanner:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--ink) 8%,
+    #081e46ee 27%,
+    #081e4688 54%,
+    transparent 74%
+  );
+}
+.visaBanner .bound {
+  position: relative;
+  z-index: 1;
+  padding: clamp(54px, 6vw, 94px) 0;
+}
+.visaBanner small {
+  color: #ffc82d;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.visaBanner small svg {
+  font-size: 22px;
+  margin-right: 7px;
+}
+.visaBanner h1 {
+  font-weight: 800;
+  font-size: clamp(42px, 5.3vw, 78px);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  margin: 20px 0;
+}
+.visaBanner strong {
+  color: #ffcf42;
+}
+.visaBanner p {
+  max-width: min(47%, 510px);
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 0 0 28px;
+}
+.visaBanner .bound .action {
+  background: #ffca29;
+  color: var(--ink);
+  border: none;
+}
+.visaCards,
+.visaQuestions,
+.visaSteps ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.visaCards article {
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid #dae5f3;
+  box-shadow: 0 10px 28px #081e460c;
+  display: flex;
+  flex-direction: column;
+}
+.visaPicture {
+  aspect-ratio: 2.04;
+  overflow: hidden;
+  position: relative;
+  background: #e2f3ff;
+}
+.visaPicture div {
+  width: 100%;
+  aspect-ratio: 1.81;
+  background-size: 200% auto;
+  transform: scale(1.012);
+  transform-origin: top center;
+}
+.visaCopy {
+  padding: clamp(20px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.visaPage h3 {
+  font-size: 25px;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+.visaPage .block p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 12px 0 20px;
+}
+.visaCards .visaCopy p + p {
+  background: #f2f7ff;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: auto;
+}
+.visaCopy b {
+  display: block;
+  color: var(--ink);
+}
+.visaPage .block a {
+  color: var(--blue);
+  font-weight: 700;
+}
+.visaPage .block a:hover {
+  text-decoration: underline;
+}
+.visaSteps {
+  margin-top: 44px;
+  background: #ecf5ff;
+}
+.visaSteps .block {
+  padding: 60px 0;
+}
+.visaSteps ol {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  counter-reset: steps;
+}
+.visaSteps li:before {
+  counter-increment: steps;
+  content: "0" counter(steps);
+  display: inline-grid;
+  place-items: center;
+  background: var(--blue);
+  color: white;
+  border-radius: 16px;
+  width: 52px;
+  height: 52px;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+.visaNote {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 20px;
+  background: white;
+  border-radius: 14px;
+}
+.visaNote svg {
+  flex: none;
+  color: var(--blue);
+  font-size: 24px;
+}
+.visaQuestions {
+  grid-template-columns: 2fr 3fr;
+}
+.visaRelated > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.visaRelated a {
+  padding: 14px 18px;
+  background: #eef5ff;
+  border-radius: 12px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .visaPicture div {
+    transition: transform 0.5s;
+  }
+  .visaCards article:hover .visaPicture div {
+    transform: scale(1.065);
+  }
+}
+@media (max-width: 950px) {
+  .visaAirport {
+    right: -9%;
+  }
+  .visaBanner:after {
+    background: linear-gradient(
+      90deg,
+      #081e46f5 0%,
+      #081e46bf 48%,
+      transparent 78%
+    );
+  }
+}
+@media (max-width: 760px) {
+  .visaAirport {
+    position: relative;
+    right: auto;
+    width: 100%;
+    height: auto;
+  }
+  .visaBanner:after {
+    background: linear-gradient(transparent 60%, var(--ink));
+    height: 44vw;
+  }
+  .visaBanner .bound {
+    padding: 4px 0 38px;
+  }
+  .visaBanner h1 {
+    font-size: clamp(34px, 8.7vw, 52px);
+    margin: 14px 0;
+  }
+  .visaBanner p {
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .visaCards,
+  .visaQuestions,
+  .visaSteps ol {
+    grid-template-columns: 1fr;
+  }
+  .visaSteps ol {
+    gap: 10px;
+  }
+  .visaSteps .block {
+    padding: 40px 0;
+  }
+  .visaRelated a {
+    width: 100%;
+  }
+}

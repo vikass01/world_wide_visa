@@ -1,90 +1,122 @@
-/* gallery.css */
-
-body {
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #ccc;
-    color: #fff;
+.travelIntro {
+  background: linear-gradient(120deg, #edf8ff, #d7ecff);
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+.travelIntro canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.travelIntro .bound {
+  padding: clamp(38px, 5vw, 72px) 0;
+}
+.travelIntro small {
+  color: var(--blue);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+.travelIntro svg {
+  transform: rotate(-30deg);
+  margin-right: 6px;
+  font-size: 20px;
+}
+.travelIntro h1 {
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  margin: 12px 0;
+  line-height: 1.05;
+}
+.travelIntro p {
+  margin: auto;
+  max-width: 580px;
+  color: #394f70;
+  font-size: clamp(16px, 1.5vw, 18px);
+}
+.photoWall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 24px);
+}
+.photoWall.bound {
+  margin-top: 38px;
+  grid-auto-flow: dense;
+  grid-auto-rows: min(21.7vw, 290px);
+}
+.photoWall .portrait {
+  grid-row: span 2;
+}
+.photoWall button {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: #e6f1ff;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px #09285814;
+  transition: transform 0.35s;
+}
+.photoWall img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.photoWall span {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: var(--ink);
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+}
+.photoWall span {
+  background: #041c4299;
+  color: white;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photoWall button:hover {
+    transform: perspective(850px) rotateX(2deg) translateY(-4px);
   }
-  
-  .dnsdf {
-    text-align: center;
-    padding: 2rem 1rem;
-    background: linear-gradient(135deg, #1f1c2c, #928dab);
-    color: white;
+  .photoWall button:hover img {
+    transform: scale(1.06);
   }
-  
-  .dnsdf h2 {
-    font-size: 2.2rem;
-    margin-bottom: 0.5rem;
+  .photoWall button:hover span {
+    background: #ffca29;
+    color: #081e46;
   }
-  
-  .dnsdf p {
-    font-size: 1rem;
-    line-height: 1.5;
-    max-width: 600px;
-    margin: 0 auto;
+}
+@media (max-width: 900px) {
+  .photoWall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  
-  .dnsd {
-    padding: 2rem 1rem;
+  .photoWall.bound {
+    grid-auto-rows: 33vw;
   }
-  
-  .dnsd h3 {
-    font-size: 1.6rem;
-    margin-bottom: 1.5rem;
+}
+@media (max-width: 580px) {
+  .photoWall button {
+    border-radius: 10px;
   }
-  
-  .gallery-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
-    padding: 0 1rem;
+  .photoWall span {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+    right: 6px;
+    top: 6px;
   }
-  
-  .gallery-item {
-    cursor: pointer;
-    overflow: hidden;
-    border-radius: 12px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    background-color: #1e1e1e;
+  .photoWall.bound {
+    margin-top: 22px;
   }
-  
-  .gallery-item:hover {
-    transform: scale(1.05);
-    box-shadow: 0px 10px 20px rgba(255, 255, 255, 0.1);
-  }
-  
-  .gallery-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    border-radius: 12px;
-  }
-  
-  /* Responsive tweaks */
-  @media screen and (max-width: 768px) {
-    .dnsdf h2 {
-      font-size: 1.8rem;
-    }
-  
-    .dnsdf p {
-      font-size: 0.9rem;
-    }
-  
-    .dnsd h3 {
-      font-size: 1.4rem;
-    }
-  }
-  
-  @media screen and (max-width: 480px) {
-    .dnsdf h2 {
-      font-size: 1.6rem;
-    }
-  
-    .gallery-container {
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    }
-  }
-  
+}

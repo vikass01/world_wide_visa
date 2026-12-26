@@ -1,0 +1,137 @@
+[
+  {
+    "name": "Japan",
+    "code": "JP",
+    "places": "Tokyo, Kyoto & Mount Fuji",
+    "tile": 0,
+    "style": "Culture",
+    "days": 7,
+    "idea": "Explore Tokyo’s neighbourhoods, spend a day looking out over Mount Fuji and slow down in Kyoto’s temple gardens."
+  },
+  {
+    "name": "Switzerland",
+    "code": "CH",
+    "places": "Lucerne & the Swiss Alps",
+    "tile": 1,
+    "style": "Nature",
+    "days": 6,
+    "idea": "Start by the lake in Lucerne, ride into the Alps and leave a day free for a mountain walk or a boat trip."
+  },
+  {
+    "name": "Singapore",
+    "code": "SG",
+    "places": "Marina Bay & Sentosa",
+    "tile": 2,
+    "style": "City breaks",
+    "days": 4,
+    "idea": "Walk the waterfront at Marina Bay, try a hawker centre lunch and spend an afternoon on Sentosa."
+  },
+  {
+    "name": "Belarus",
+    "code": "BY",
+    "places": "Minsk & Mir Castle",
+    "tile": 3,
+    "style": "Culture",
+    "days": 4,
+    "idea": "Take in the broad avenues of Minsk, then head out of the city for a day exploring Mir Castle."
+  },
+  {
+    "name": "Sweden",
+    "code": "SE",
+    "places": "Stockholm & the archipelago",
+    "tile": 4,
+    "style": "Coast & islands",
+    "days": 5,
+    "idea": "Wander the lanes of Stockholm’s old town before taking a ferry out to the islands of the archipelago."
+  },
+  {
+    "name": "Denmark",
+    "code": "DK",
+    "places": "Copenhagen & Nyhavn",
+    "tile": 5,
+    "style": "City breaks",
+    "days": 3,
+    "idea": "Start with coffee along Nyhavn, explore Copenhagen by bicycle and see its colourful waterfront from a canal boat."
+  },
+  {
+    "name": "The UK",
+    "code": "GB",
+    "places": "London & Edinburgh",
+    "tile": 6,
+    "style": "Culture",
+    "days": 7,
+    "idea": "Pair London’s museums and markets with a rail journey north for Edinburgh’s castle and cobbled lanes."
+  },
+  {
+    "name": "Luxembourg",
+    "code": "LU",
+    "places": "Old Town & Vianden Castle",
+    "tile": 7,
+    "style": "Culture",
+    "days": 3,
+    "idea": "Walk the ramparts of Luxembourg City, then follow the valley to the hilltop castle at Vianden."
+  },
+  {
+    "name": "Ireland",
+    "code": "IE",
+    "places": "Dublin & the Cliffs of Moher",
+    "tile": 8,
+    "style": "Nature",
+    "days": 6,
+    "idea": "Start in Dublin, head west to Galway and set aside a day for the Atlantic views at the Cliffs of Moher."
+  },
+  {
+    "name": "Bermuda",
+    "code": "BM",
+    "places": "Hamilton & Horseshoe Bay",
+    "tile": 9,
+    "style": "Coast & islands",
+    "days": 5,
+    "idea": "Stroll along Hamilton’s harbour and spend a slow afternoon on the pink sands of Horseshoe Bay."
+  },
+  {
+    "name": "Norway",
+    "code": "NO",
+    "places": "Bergen & the fjords",
+    "tile": 10,
+    "style": "Nature",
+    "days": 6,
+    "idea": "Explore Bergen’s wooden waterfront, take a fjord cruise and make time for a scenic train ride."
+  },
+  {
+    "name": "Iceland",
+    "code": "IS",
+    "places": "Reykjavík & the Golden Circle",
+    "tile": 11,
+    "style": "Nature",
+    "days": 5,
+    "idea": "Combine Reykjavík’s cafés and harbour with a Golden Circle drive past geysers and Gullfoss waterfall."
+  },
+  {
+    "name": "USA",
+    "code": "US",
+    "places": "New York & Washington, DC",
+    "tile": 12,
+    "style": "City breaks",
+    "days": 7,
+    "idea": "See Manhattan from the water, then take the train to Washington for museums and the National Mall."
+  },
+  {
+    "name": "Australia",
+    "code": "AU",
+    "places": "Sydney & the Great Barrier Reef",
+    "tile": 13,
+    "style": "Coast & islands",
+    "days": 10,
+    "idea": "Explore Sydney Harbour and its beaches before flying north to Cairns for a Great Barrier Reef excursion."
+  },
+  {
+    "name": "Israel",
+    "code": "IL",
+    "places": "Tel Aviv & Jerusalem",
+    "tile": 14,
+    "style": "Culture",
+    "days": 6,
+    "idea": "Pair the Mediterranean waterfront of Tel Aviv with a guided walk through Jerusalem’s historic quarters."
+  }
+]

@@ -18,7 +18,6 @@ import image13 from "../Airport_Drops/0013.jpeg";
 import image14 from "../Airport_Drops/0014.jpeg";
 import image15 from "../Airport_Drops/0015.jpeg";
 import image16 from "../Airport_Drops/0016.jpeg";
-// import image17 from "../Airport_Drops/0017.jpeg";
 import image18 from "../Airport_Drops/0018.jpeg";
 import image19 from "../Airport_Drops/0019.jpeg";
 import image20 from "../Airport_Drops/0020.jpeg";
@@ -30,202 +29,75 @@ import image25 from "../Airport_Drops/0025.jpeg";
 import image26 from "../Airport_Drops/0026.jpeg";
 import image27 from "../Airport_Drops/0027.jpeg";
 
-
+import { FiMaximize2 } from "react-icons/fi";
+import PageIntro from "./PageIntro";
+const photos = [
+  image1,
+  image7,
+  image2,
+  image8,
+  image9,
+  image10,
+  image11,
+  image3,
+  image12,
+  image4,
+  image13,
+  image14,
+  image15,
+  image16,
+  image18,
+  image19,
+  image20,
+  image5,
+  image21,
+  image6,
+  image22,
+  image23,
+  image24,
+  image25,
+  image26,
+  image27,
+];
+const portraits = new Set([image1, image2, image3, image4, image5, image6]);
 export default function Gallery() {
   const [index, setIndex] = useState(-1);
-
-
-  
-
-  const imagez = [
-    {
-      src: image1,
-      width: 320,
-      height: 174,
-      isSelected: true,
-      caption: "After Rain (Jeshu John - designerspics.com)",
-    },
-    {
-      src: image2,
-      width: 320,
-      height: 212,
-      tags: [
-        { value: "Ocean", title: "Ocean" },
-        { value: "People", title: "People" },
-      ],
-      alt: "Boats (Jeshu John - designerspics.com)",
-    },
-    {
-      src: image3,
-      width: 320,
-      height: 212,
-    },
-
-    {
-      src: image4,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image5,
-      width: 320,
-      height: 212,
-    },
-
-    {
-      src: image6,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image7,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image8,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image9,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image10,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image11,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image12,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image13,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image14,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image15,
-      width: 320,
-      height: 212,
-    },
-
-    {
-      src: image16,
-      width: 320,
-      height: 212,
-    },
-    // {
-    //   src: image17,
-    //   width: 320,
-    //   height: 212,
-    // },
-    {
-      src: image18,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image19,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image20,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image21,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image22,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image23,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image24,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image25,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image26,
-      width: 320,
-      height: 212,
-    },
-    {
-      src: image27,
-      width: 320,
-      height: 212,
-    },
-  ];
-
-  const currentImage = imagez[index];
-  const nextIndex = (index + 1) % imagez.length;
-  const nextImage = imagez[nextIndex] || currentImage;
-  const prevIndex = (index + imagez.length - 1) % imagez.length;
-  const prevImage = imagez[prevIndex] || currentImage;
-
-  const handleClick = (index, item) => setIndex(index);
-  const handleClose = () => setIndex(-1);
-  const handleMovePrev = () => setIndex(prevIndex);
-  const handleMoveNext = () => setIndex(nextIndex);
-
+  const count = photos.length;
+  const next = (index + 1) % count,
+    prev = (index + count - 1) % count;
   return (
-    <>
-      <div className="dnsdf">
-        <h2>Photos Gallery  </h2>
-        <p>Images of MBBS abroad student life, amenities and facilities. In this gallery, <br />get an idea about how our students are thoroughly enjoying their MBBS courses</p>
-
-      </div>
-     
-
-      <div className="dnsd" style={{ display: 'flex', flexDirection: 'column' }}>
-        <h3 style={{ textAlign: "center", color: "#fff" }}>Students Dropping On Airport</h3>
-        <div>
-          <div className="gallery-container">
-            {imagez.map((img, idx) => (
-              <div key={idx} className="gallery-item" onClick={() => setIndex(idx)}>
-                <img
-                  src={img.src}
-                  alt={img.alt || `Image ${idx}`}
-                  className="gallery-image"
-                />
-              </div>
-            ))}
-          </div>
-
-        </div>
-
-      </div>
-
-      
-
-    </>
+    <main>
+      <PageIntro
+        label="Student gallery"
+        title="Airport departures"
+        description="A look at the farewells and celebrations as our students set off to study abroad."
+      />
+      <section className="bound photoWall rise" aria-label="Departure photos">
+        {photos.map((photo, i) => (
+          <button
+            key={photo}
+            className={portraits.has(photo) ? "portrait" : ""}
+            onClick={() => setIndex(i)}
+            aria-label={`Open departure photo ${i + 1} of ${count}`}
+          >
+            <img src={photo} alt="" loading={i < 5 ? "eager" : "lazy"} />
+            <span>
+              <FiMaximize2 />
+            </span>
+          </button>
+        ))}
+      </section>
+      {index >= 0 && (
+        <Lightbox
+          mainSrc={photos[index]}
+          nextSrc={photos[next]}
+          prevSrc={photos[prev]}
+          imageTitle={`Airport departures ? ${index + 1} / ${count}`}
+          onCloseRequest={() => setIndex(-1)}
+          onMovePrevRequest={() => setIndex(prev)}
+          onMoveNextRequest={() => setIndex(next)}
+        />
+      )}
+    </main>
   );
 }

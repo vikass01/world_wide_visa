@@ -7,11 +7,17 @@ import { DateRange } from "react-date-range";
 import SearchItem from "../../component/searchItem/SearchItem";
 
 const List = () => {
-  const location = useLocation();
+  const { state } = useLocation();
+  const location = {
+    state: state || {
+      destination: "",
+      date: [{ startDate: new Date(), endDate: new Date() }],
+      options: { adult: 1, children: 0, room: 1 },
+    },
+  };
 
   const [destination, setDestination] = useState(location.state.destination);
 
-  
   const [date, setDate] = useState([
     {
       startDate: new Date(location.state.date[0].startDate),
@@ -30,7 +36,7 @@ const List = () => {
 
   const formattedDate = `${format(date[0].startDate, "dd/MM/yyyy")} to ${format(
     date[0].endDate,
-    "dd/MM/yyyy"
+    "dd/MM/yyyy",
   )}`;
 
   return (
@@ -71,9 +77,14 @@ const List = () => {
               position: "relative",
             }}
           >
-            <h1 className="lsTitle" style={{ fontSize: "24px" }}>Search</h1>
+            <h1 className="lsTitle" style={{ fontSize: "24px" }}>
+              Search
+            </h1>
 
-            <div className="lsItem" style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+            <div
+              className="lsItem"
+              style={{ display: "flex", flexDirection: "column", gap: "5px" }}
+            >
               <label>Destination</label>
               <input
                 defaultValue={destination}
@@ -86,7 +97,15 @@ const List = () => {
               />
             </div>
 
-            <div className="lsItem" style={{ display: "flex", flexDirection: "column", gap: "5px", position: "relative" }}>
+            <div
+              className="lsItem"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "5px",
+                position: "relative",
+              }}
+            >
               <label>Check-in Date</label>
               <input
                 type="text"
@@ -103,7 +122,14 @@ const List = () => {
                 }}
               />
               {openDate && (
-                <div style={{ position: "absolute", top: "100%", left: 0, zIndex: 999 }}>
+                <div
+                  style={{
+                    position: "absolute",
+                    top: "100%",
+                    left: 0,
+                    zIndex: 999,
+                  }}
+                >
                   <DateRange
                     editableDateInputs={true}
                     onChange={(ranges) => {
@@ -115,12 +141,14 @@ const List = () => {
                     ranges={date}
                     rangeColors={["#0071c2"]}
                   />
-
                 </div>
               )}
             </div>
 
-            <div className="lsItem" style={{ display: "flex", flexDirection: "column" }}>
+            <div
+              className="lsItem"
+              style={{ display: "flex", flexDirection: "column" }}
+            >
               <label>Options</label>
               {/* Add options input fields here if needed */}
             </div>

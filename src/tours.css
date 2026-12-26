@@ -1,0 +1,239 @@
+.tourHero {
+  background:
+    linear-gradient(90deg, #031832bf, transparent 78%),
+    url("./tour-alps.png") center 52% / cover;
+  color: white;
+}
+.tourHero .bound {
+  padding: clamp(72px, 8vw, 134px) 0;
+}
+.tourPage small {
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+.tourHero small,
+.tourHero strong {
+  color: #ffcf42;
+}
+.tourHero small svg {
+  font-size: 22px;
+  margin-right: 6px;
+}
+.tourPage h1,
+.tourPage h2,
+.tourPage h3 {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.tourHero h1 {
+  font-size: clamp(48px, 6.3vw, 98px);
+  margin: 14px 0;
+}
+.tourHero p {
+  max-width: min(50%, 525px);
+  font-size: 19px;
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+.tourHero .bound .action {
+  background: #ffca29;
+  color: var(--ink);
+  border: none;
+}
+.tourFinder.bound {
+  margin: 64px auto;
+}
+.tourHeading,
+.tourHeading label,
+.tourFilters,
+.tourScene span,
+.tourCard h3,
+.tourCopy b {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tourHeading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.tourPage h2 {
+  font-size: clamp(32px, 4vw, 50px);
+  margin: 8px 0 14px;
+}
+.tourHeading label {
+  padding: 14px 18px;
+  width: min(100%, 360px);
+  border: 1px solid #baccdf;
+  border-radius: 14px;
+  color: var(--blue);
+}
+.tourHeading input {
+  background: none;
+  min-width: 0;
+  flex: 1;
+  border: none;
+  color: var(--ink);
+}
+.tourFilters {
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+.tourFilters button {
+  background: #f1f6ff;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  padding: 10px 18px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.tourFilters button:hover {
+  border-color: var(--blue);
+}
+.tourFilters button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+}
+.tourCount {
+  color: #536781;
+  margin-bottom: 22px;
+}
+.tourResults {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 24px;
+}
+.tourCard {
+  border-radius: 22px;
+  box-shadow: 0 10px 30px #081e4612;
+  border: 1px solid #dce7f6;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.tourResults .tourCard:only-child {
+  max-width: 480px;
+}
+.tourScene {
+  position: relative;
+  overflow: hidden;
+  background: #dfefff;
+}
+.tourScene div {
+  aspect-ratio: 5/3;
+  background: url("./tour-cards.png") no-repeat;
+  background-size: 300% 500%;
+  transform: scale(1.025);
+}
+.tourScene span {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #071d42e8;
+  color: white;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 7px 12px;
+  gap: 6px;
+}
+.tourCopy {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.tourCard h3 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+.tourCard h3 svg {
+  width: 32px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #132d551a;
+}
+.tourCopy b {
+  gap: 6px;
+  font-size: 14px;
+}
+.tourCopy b svg {
+  flex: none;
+  color: var(--blue);
+}
+.tourCopy p,
+.tourAdvice p {
+  color: #425977;
+  line-height: 1.65;
+  margin: 14px 0 22px;
+}
+.tourCopy span {
+  margin-top: auto;
+  color: var(--blue);
+  font-weight: 700;
+}
+.tourAdvice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  background: #eef6ff;
+  border-radius: 24px;
+  padding: clamp(24px, 4vw, 56px);
+}
+.tourAdvice details {
+  border-bottom: 1px solid #c6d9ef;
+  padding: 16px 0;
+}
+.tourAdvice summary {
+  font-size: 18px;
+  font-weight: 700;
+}
+.tourAdvice p a {
+  color: var(--blue);
+  text-decoration: underline;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tourCard,
+  .tourScene div {
+    transition: transform 0.4s;
+  }
+  .tourCard:hover {
+    transform: perspective(900px) rotateX(2deg) translateY(-5px);
+  }
+  .tourCard:hover .tourScene div {
+    transform: scale(1.09);
+  }
+}
+@media (max-width: 760px) {
+  .tourHero {
+    background:
+      linear-gradient(0deg, #051b3b 25%, #051b3be8 40%, transparent 85%),
+      url("./tour-alps.png") 85% top/auto 76% no-repeat,
+      var(--ink);
+  }
+  .tourHero .bound {
+    padding: 220px 0 36px;
+  }
+  .tourHero p {
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .tourHero h1 {
+    font-size: clamp(36px, 10vw, 60px);
+  }
+  .tourFinder.bound {
+    margin: 40px auto;
+  }
+  .tourFilters {
+    gap: 7px;
+  }
+  .tourFilters button {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .tourAdvice {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
